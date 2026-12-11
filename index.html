@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe - Redes, Interconexión y Node-RED - UNEFA</title>
+    <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+
+    <!-- ================= HOJA 1: PORTADA ================= -->
+    <div class="hoja portada">
+        <header class="encabezado">
+            <div class="logo-izq">
+                <img src="Logo-Unefa.png" alt="Escudo UNEFA">
+            </div>
+            <div class="texto-institucional">
+                <p>República Bolivariana de Venezuela</p>
+                <p>Ministerio del Poder Popular Para la Defensa</p>
+                <p>Universidad Nacional Experimental Politécnica de la</p>
+                <p>Fuerza Armada Nacional</p>
+                <p>UNEFA - Núcleo Guárico</p>
+                <p>Ingeniería de Sistemas - VIII Semestre</p>
+            </div>
+            <div class="logo-der">
+                <img src="Logo-Unefa.png" alt="Escudo UNEFA">
+            </div>
+        </header>
+
+        <main class="titulo-principal">
+            <h1>Redes y Servicios<br>de Interconexión<br><span style="font-size: 24pt;">(Node-RED)</span></h1>
+        </main>
+
+        <footer class="pie-portada">
+            <div class="columna-izquierda">
+                <strong>Profesor:</strong>
+                <p style="text-indent: 0;">Raul Blanco</p>
+            </div>
+            <div class="columna-derecha">
+                <!-- ESTE ES EL BLOQUE MÁGICO -->
+                <div class="bloque-bachilleres">
+                    <strong>Bachilleres:</strong>
+                    <div class="lista-nombres">
+                        Michael González<br>
+                        Krisber Díaz<br>
+                        Rafael Flores
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= HOJA 2: ÍNDICE ================= -->
+    <div class="hoja contenido">
+        <h2>Índice General</h2>
+        
+        <div class="indice-item">
+            <span>Introducción</span>
+            <span class="puntos"></span>
+            <span>1</span>
+        </div>
+        <div class="indice-item">
+            <span>Redes y Servicios de Interconexión</span>
+            <span class="puntos"></span>
+            <span>2</span>
+        </div>
+        <div class="indice-item">
+            <span>¿Qué es Node-RED?</span>
+            <span class="puntos"></span>
+            <span>2</span>
+        </div>
+        <div class="indice-item">
+            <span>Historia y Origen</span>
+            <span class="puntos"></span>
+            <span>3</span>
+        </div>
+        <div class="indice-item">
+            <span>Características Principales</span>
+            <span class="puntos"></span>
+            <span>3</span>
+        </div>
+        <div class="indice-item">
+            <span>Arquitectura y Funcionamiento</span>
+            <span class="puntos"></span>
+            <span>4</span>
+        </div>
+        <div class="indice-item">
+            <span>Tipos de Nodos</span>
+            <span class="puntos"></span>
+            <span>4</span>
+        </div>
+        <div class="indice-item">
+            <span>Protocolos de Interconexión que Utiliza</span>
+            <span class="puntos"></span>
+            <span>5</span>
+        </div>
+        <div class="indice-item">
+            <span>Aplicaciones Prácticas</span>
+            <span class="puntos"></span>
+            <span>5</span>
+        </div>
+        <div class="indice-item">
+            <span>Ventajas y Desventajas</span>
+            <span class="puntos"></span>
+            <span>6</span>
+        </div>
+        <div class="indice-item">
+            <span>Conclusión</span>
+            <span class="puntos"></span>
+            <span>7</span>
+        </div>
+        <div class="indice-item">
+            <span>Bibliografía</span>
+            <span class="puntos"></span>
+            <span>8</span>
+        </div>
+
+        <div class="numero-pagina">i</div>
+    </div>
+
+    <!-- ================= HOJA 3: INTRODUCCIÓN ================= -->
+    <div class="hoja contenido">
+        <h2>Introducción</h2>
+        <p>En la actualidad, el mundo se encuentra inmerso en una era de hiperconectividad sin precedentes. Ya no se trata únicamente de computadoras personales conectadas a un módem, sino de un vasto ecosistema en el que interactúan sensores industriales, cámaras de seguridad, electrodomésticos inteligentes, vehículos autónomos, dispositivos médicos portátiles y una interminable red de servicios alojados en la nube. A este fenómeno global y transformador se le denomina Internet de las Cosas (IoT, por sus siglas en inglés), y representa una de las revoluciones tecnológicas más importantes de las últimas décadas.</p>
+        <p>El desafío fundamental de este ecosistema radica en la diversidad. Cada uno de estos dispositivos y plataformas digitales fue diseñado bajo estándares distintos y utiliza lenguajes o protocolos de comunicación diferentes. Un sensor de temperatura en una fábrica puede emplear MQTT para enviar sus lecturas; una página web corporativa utiliza el protocolo HTTP; un sistema gestor de bases de datos relacionales utiliza conectores propios; y un microcontrolador como Arduino puede depender de la comunicación serial. Para que todos estos componentes dispares puedan entenderse entre sí y operar como un sistema cohesionado, se hacen estrictamente necesarias las Redes y Servicios de Interconexión, que actúan como los puentes y traductores de este ecosistema.</p>
+        <p>En el marco del presente trabajo de investigación, se estudia detalladamente una de las herramientas más versátiles, populares y poderosas para lograr dicha interconexión: Node-RED. Esta plataforma de programación visual, de código abierto, ha revolucionado la manera en que los ingenieros y desarrolladores conectan dispositivos de hardware, servicios en línea y APIs. Su enfoque basado en flujos permite construir soluciones complejas de manera rápida y accesible, reduciendo significativamente la necesidad de escribir extensas líneas de código tradicional.</p>
+        <p>El objetivo primordial de este documento consiste en comprender a fondo qué es Node-RED, desglosar cómo funciona internamente, identificar qué protocolos de red utiliza y explorar cuáles son sus aplicaciones reales tanto en la vida cotidiana como en la industria y la domótica moderna. A través de este análisis, se demostrará cómo una herramienta accesible puede facilitar la creación de sistemas tecnológicos avanzados.</p>
+        <div class="numero-pagina">1</div>
+    </div>
+
+    <!-- ================= HOJA 4: CONTENIDO PRINCIPAL (PARTE 1) ================= -->
+    <div class="hoja contenido">
+        <h3>Redes y Servicios de Interconexión</h3>
+        <p>Las redes de interconexión son infraestructuras de comunicación complejas que permiten el flujo de información entre diferentes redes, dispositivos y sistemas que, en principio, fueron diseñados para operar de forma independiente o bajo tecnologías incompatibles. Estas redes actúan como el tejido conectivo de la infraestructura digital moderna, permitiendo que datos generados en un extremo del mundo sean procesados en cuestión de milisegundos en un servidor alojado en otro continente.</p>
+        <p>Por su parte, los servicios de interconexión son todas aquellas aplicaciones, protocolos de red, plataformas de software y pasarelas (gateways) que hacen posible y facilitan dicho intercambio de datos. Estos servicios manejan la traducción de formatos, el enrutamiento de paquetes, la seguridad de la información y la gestión de las conexiones, garantizando que la comunicación sea fluida, segura y eficiente sin importar las diferencias tecnológicas subyacentes.</p>
+        <p>Para ilustrar la importancia crítica de estos conceptos, podemos considerar un escenario doméstico típico: cuando un sensor de temperatura ubicado en el interior de una vivienda detecta un cambio climático y envía un dato de forma inalámbrica a un teléfono celular para que el usuario pueda observar la temperatura en tiempo real desde su trabajo, existe una cadena de interconexión compleja. El sensor físico, el módulo de red WiFi, el router local, el servidor de la empresa que provee el servicio en la nube y la aplicación móvil del teléfono se encuentran interconectados de manera invisible para el usuario final. Sin estas redes y servicios de interconexión, cada dispositivo funcionaría de forma estrictamente aislada, careciendo de utilidad práctica dentro de un sistema inteligente automatizado.</p>
+
+        <h3>¿Qué es Node-RED?</h3>
+        <p>Node-RED es una herramienta de desarrollo de programación visual basada en flujos de datos, creada específicamente para conectar dispositivos de hardware físico, APIs (Interfaces de Programación de Aplicaciones) y servicios en línea de manera lógica y visual.</p>
+        <p>A diferencia de los lenguajes de programación tradicionales donde el desarrollador debe escribir código línea por línea en un editor de texto, en Node-RED el usuario interactúa con una interfaz gráfica donde arrastra bloques funcionales denominados "nodos" y los une mediante líneas que representan el flujo de la información. Cada nodo tiene una función específica preprogramada: recibir un dato de un sensor, transformarlo matemáticamente, enviarlo a una base de datos, guardarlo en un archivo o mostrarlo en una pantalla. Al conectar varios nodos, se forma un "flow" o flujo de datos que ejecuta una tarea automatizada.</p>
+        <p>Aunque fue concebido originalmente como una herramienta para el Internet de las Cosas (IoT), su versatilidad ha hecho que en la actualidad se utilice ampliamente en la automatización de viviendas (domótica), la integración de sistemas en la industria, el ámbito educativo para la enseñanza de la lógica de programación, y el desarrollo rápido de prototipos funcionales.</p>
+        <div class="numero-pagina">2</div>
+    </div>
+    
+    <!-- ================= HOJA 5: CONTENIDO PRINCIPAL (PARTE 2) ================= -->
+    <div class="hoja contenido">
+        <h3>Historia y Origen</h3>
+        <p>Node-RED fue desarrollado originalmente por la corporación tecnológica IBM en el año 2013. Sus creadores, Nick O'Leary y Dave Conway-Jones, lo diseñaron inicialmente como un proyecto interno de demostración. El objetivo principal de esta herramienta era probar y mostrar cómo se podían conectar y controlar dispositivos de IoT de manera rápida y sencilla, permitiendo a los ingenieros enfocarse en la lógica de negocio y no en la compleja infraestructura de red subyacente.</p>
+        <p>Debido a su gran utilidad y a su facilidad de uso, el proyecto fue creciendo internamente hasta que, en el año 2016, IBM tomó la decisión estratégica de liberarlo como un proyecto de código abierto (Open Source). Fue donado a la fundación JS Foundation, que hoy en día se conoce como OpenJS Foundation. Desde ese momento, una vasta comunidad global de desarrolladores ha contribuido al proyecto, creando miles de nodos adicionales y manteniendo actualizada la plataforma, convirtiéndola en una de las herramientas de referencia indiscutible para la interconexión de dispositivos y el desarrollo de soluciones IoT en todo el mundo.</p>
+
+        <h3>Características Principales</h3>
+        <p><strong>1. Programación Visual:</strong> El trabajo se realiza de forma gráfica, arrastrando y conectando nodos en un lienzo, lo que reduce drásticamente la curva de aprendizaje.</p>
+        <p><strong>2. Basado en Node.js:</strong> Funciona sobre el entorno de ejecución Node.js, lo que le otorga características de velocidad, ligereza y la capacidad de ejecutarse en múltiples plataformas.</p>
+        <p><strong>3. Código Abierto:</strong> Es un software totalmente gratuito que puede ser utilizado, modificado y mejorado por cualquier usuario o empresa.</p>
+        <p><strong>4. Multiplataforma:</strong> Puede instalarse y ejecutarse sin problemas en sistemas operativos Windows, Linux y Mac, así como en hardware de placa reducida como Raspberry Pi o en servidores en la nube.</p>
+        <p><strong>5. Panel de Control (Dashboard):</strong> Incluye módulos que permiten crear interfaces gráficas de usuario con botones, gráficas interactivas, medidores y cuadros de texto, lo que permite controlar y monitorear dispositivos directamente desde cualquier navegador web.</p>
+        <p><strong>6. Gran Comunidad:</strong> Existen más de 4000 nodos adicionales desarrollados por la comunidad para interactuar con plataformas como Telegram, WhatsApp, bases de datos SQL y NoSQL, placas Arduino, servicios de Google y Amazon, entre otros.</p>
+        <p><strong>7. Trabajo en Tiempo Real:</strong> Los datos se procesan de forma inmediata en el momento en que llegan al sistema, lo cual resulta ideal para aplicaciones de monitoreo crítico, alertas tempranas y automatización en vivo.</p>
+        <div class="numero-pagina">3</div>
+    </div>
+
+    <!-- ================= HOJA 6: CONTENIDO PRINCIPAL (PARTE 3) ================= -->
+    <div class="hoja contenido">
+        <h3>Arquitectura y Funcionamiento</h3>
+        <p>Node-RED opera principalmente a través de un navegador web. Al instalarlo en un equipo o servidor, se abre un editor visual donde los usuarios construyen sus flujos. Su arquitectura interna se divide lógicamente en tres partes fundamentales que trabajan en conjunto:</p>
+        <p><strong>1. Editor:</strong> Es la interfaz gráfica de usuario a la que accede el desarrollador. Es el lienzo donde se arrastran los nodos desde una paleta lateral y se conectan entre sí para diseñar la lógica del flujo.</p>
+        <p><strong>2. Runtime:</strong> Es el motor de ejecución que funciona en segundo plano. Está construido sobre Node.js y es el encargado de interpretar el flujo visual, ejecutar las acciones de cada nodo y gestionar el tráfico de datos en tiempo real.</p>
+        <p><strong>3. Dashboard:</strong> Es la interfaz gráfica que observa el usuario final. Es creada a partir de nodos especiales y permite visualizar datos, operar interruptores o revisar gráficas desde un dispositivo móvil o computadora.</p>
+        <p>Un ejemplo claro de un flujo básico podría estar compuesto por un sensor de temperatura conectado a un nodo de entrada. Luego, un nodo de función evalúa si la temperatura supera los 30 grados centígrados. Si la condición se cumple, el flujo se dirige a un nodo de salida que enciende un ventilador y envía un mensaje de alerta al usuario, demostrando así la automatización basada en eventos.</p>
+
+        <h3>Tipos de Nodos</h3>
+        <p>Node-RED clasifica sus nodos en varios grupos funcionales para facilitar la organización:</p>
+        <p><strong>Nodos de Entrada (Input):</strong> Se encargan de recibir datos desde el exterior. Ejemplos: MQTT in, HTTP in, Inject (inyectar datos manualmente), Serial in.</p>
+        <p><strong>Nodos de Salida (Output):</strong> Envían los datos procesados hacia otros sistemas. Ejemplos: MQTT out, HTTP response, Debug (para ver en pantalla), Email (para enviar correos).</p>
+        <p><strong>Nodos de Función (Function):</strong> Procesan, filtran y transforman los datos en tránsito. Ejemplos: Function (código Javascript), Switch (condicionales), Change (cambiar propiedades), Template.</p>
+        <p><strong>Nodos de Red:</strong> Permiten la comunicación a través de protocolos de red. Ejemplos: TCP, UDP, WebSocket.</p>
+        <p><strong>Nodos de Almacenamiento:</strong> Guardan información de forma persistente. Ejemplos: File (archivos locales), MySQL, MongoDB.</p>
+        <p><strong>Nodos de Dashboard:</strong> Crean la interfaz visual para el usuario. Ejemplos: Button (botón), Gauge (medidor), Chart (gráfica), Text (texto).</p>
+        <div class="numero-pagina">4</div>
+    </div>
+
+    <!-- ================= HOJA 7: CONTENIDO PRINCIPAL (PARTE 4) ================= -->
+    <div class="hoja contenido">
+        <h3>Protocolos de Interconexión que Utiliza</h3>
+        <p>Gracias a su naturaleza modular y a la comunidad de desarrolladores, Node-RED puede interactuar con prácticamente cualquier protocolo de comunicación utilizado en la actualidad. Entre los más destacados se encuentran:</p>
+        <p><strong>MQTT (Message Queuing Telemetry Transport):</strong> Es el protocolo rey en el entorno IoT. Es extremadamente ligero, rápido y consume pocos recursos, ideal para sensores remotos. Funciona bajo un modelo de publicador/suscriptor a través de un intermediario llamado Broker.</p>
+        <p><strong>HTTP / HTTPS:</strong> El protocolo fundamental de la World Wide Web. Node-RED lo utiliza para crear APIs RESTful, recibir peticiones web y enviar respuestas a navegadores o aplicaciones.</p>
+        <p><strong>WebSocket:</strong> Permite establecer un canal de comunicación bidireccional y en tiempo real entre el navegador web y el servidor, sin la necesidad de recargar la página, ideal para actualizaciones instantáneas.</p>
+        <p><strong>TCP/IP y UDP:</strong> Los protocolos base de Internet. Se utilizan para la comunicación directa y a bajo nivel entre dispositivos y servidores.</p>
+        <p><strong>CoAP (Constrained Application Protocol):</strong> Un protocolo ligero similar a HTTP pero diseñado específicamente para dispositivos con recursos muy limitados, como microcontroladores de bajo consumo.</p>
+        <p><strong>Serial / Modbus:</strong> Protocolos industriales clásicos utilizados para conectar con placas Arduino, PLC (Controladores Lógicos Programables) y maquinaria pesada en fábricas. Node-RED actúa como un potente traductor entre todos estos lenguajes.</p>
+
+        <h3>Aplicaciones Prácticas</h3>
+        <p><strong>Domótica / Casa Inteligente:</strong> Automatización del encendido de luces, control de la temperatura del aire acondicionado, apertura de puertas inteligentes y monitoreo de sensores de humedad o intrusión directamente desde el celular.</p>
+        <p><strong>Agricultura Inteligente:</strong> Implementación de sensores de humedad enterrados en los cultivos que, al detectar tierra seca, activan de forma automática las bombas de riego, optimizando el uso del agua.</p>
+        <p><strong>Industria 4.0:</strong> Monitoreo constante de máquinas en líneas de producción, detección temprana de fallas mecánicas mediante análisis de datos y envío de alertas automáticas al personal de mantenimiento.</p>
+        <p><strong>Ciudades Inteligentes:</strong> Gestión automatizada de semáforos según el flujo vehicular, monitoreo de la calidad del aire en diferentes zonas y control inteligente del alumbrado público.</p>
+        <p><strong>Educación:</strong> Una herramienta excepcional para la enseñanza de la lógica de programación y la robótica de forma visual, permitiendo a los estudiantes ver resultados tangibles rápidamente.</p>
+        <p><strong>Monitoreo de Salud:</strong> Integración de dispositivos portátiles (wearables) que miden el ritmo cardíaco o los niveles de glucosa, enviando los datos en tiempo real a médicos o familiares.</p>
+        <div class="numero-pagina">5</div>
+    </div>
+
+    <!-- ================= HOJA 8: CONTENIDO PRINCIPAL (PARTE 5) ================= -->
+    <div class="hoja contenido">
+        <h3>Ventajas y Desventajas</h3>
+        <p>Como toda herramienta tecnológica, Node-RED presenta una serie de fortalezas y debilidades que deben ser evaluadas antes de su implementación en un proyecto.</p>
+        
+        <p><strong>Ventajas:</strong></p>
+        <p>Su curva de aprendizaje es sumamente baja en comparación con la programación tradicional, permitiendo crear prototipos funcionales en muy poco tiempo. Es un software gratuito y de código abierto, lo que elimina los costos de licencias. Su ligereza permite instalarlo en equipos pequeños y de bajo costo como una Raspberry Pi. Además, cuenta con una comunidad global muy activa que constantemente crea nuevos nodos y ofrece soporte, y es altamente flexible al poder integrarse con múltiples protocolos y servicios.</p>
+        
+        <p><strong>Desventajas:</strong></p>
+        <p>No es la herramienta ideal para proyectos de software extremadamente grandes y complejos, donde el código tradicional escrito por un equipo de desarrollo resulta más eficiente y mantenible a largo plazo. Si se construyen flujos con cientos de nodos, el editor visual puede volverse desordenado y difícil de interpretar. La seguridad del sistema depende enteramente de la configuración que realice el usuario; si no se protege adecuadamente el acceso, la plataforma puede resultar vulnerable a ataques externos. Finalmente, muchos de sus servicios y nodos requieren una conexión permanente a Internet para funcionar correctamente.</p>
+        <div class="numero-pagina">6</div>
+    </div>
+
+    <!-- ================= HOJA 9: CONCLUSIÓN ================= -->
+    <div class="hoja contenido">
+        <h2>Conclusión</h2>
+        <p>Las Redes y Servicios de Interconexión constituyen, sin lugar a dudas, la columna vertebral del mundo digital contemporáneo. Su existencia permite que dispositivos, sistemas y servicios de distintas naturalezas y fabricantes trabajen de manera articulada como un solo sistema inteligente, superando las barreras de los protocolos y las distancias geográficas.</p>
+        <p>A lo largo de este trabajo se ha evidenciado que Node-RED se posiciona como una de las herramientas más eficaces y democráticas para materializar dicha interconexión. Su enfoque de programación visual, su facilidad de uso, su capacidad para comunicarse fluidamente con múltiples protocolos como MQTT, HTTP y WebSocket, y su naturaleza de código abierto y bajo costo, la convierten en un recurso invaluable.</p>
+        <p>Node-RED ha trascendido el ámbito exclusivo de los programadores expertos. Hoy en día es una herramienta fundamental para estudiantes, ingenieros, agricultores, médicos e industriales que necesitan conectar de forma rápida y eficiente el mundo físico (los sensores y máquinas) con el mundo digital (la nube y las aplicaciones).</p>
+        <p>En definitiva, Node-RED demuestra que la interconexión tecnológica no tiene por qué ser una tarea complicada ni costosa. Con una herramienta accesible, intuitiva y visual, es posible diseñar y desplegar sistemas inteligentes capaces de optimizar procesos, mejorar la vida cotidiana y transformar positivamente la industria y la sociedad en su conjunto.</p>
+        <div class="numero-pagina">7</div>
+    </div>
+
+    <!-- ================= HOJA 10: BIBLIOGRAFÍA ================= -->
+    <div class="hoja contenido">
+        <h2>Bibliografía</h2>
+        <p style="text-indent: 0; margin-bottom: 0.8cm;">Node-RED. (2024). <em>Documentación Oficial de Node-RED.</em> Recuperado de https://nodered.org/docs/</p>
+        <p style="text-indent: 0; margin-bottom: 0.8cm;">OpenJS Foundation. (2024). <em>Node-RED: Low-code programming for event-driven applications.</em> Recuperado de https://openjsf.org/</p>
+        <p style="text-indent: 0; margin-bottom: 0.8cm;">IBM Developer. (2016). <em>Node-RED: Una herramienta de programación visual para IoT.</em> IBM Corporation.</p>
+        <p style="text-indent: 0; margin-bottom: 0.8cm;">O'Leary, N. & CJ, D. (2013). <em>Node-RED: Flow-based programming for the Internet of Things.</em> IBM Emerging Technology.</p>
+        <p style="text-indent: 0; margin-bottom: 0.8cm;">Tanenbaum, A. S. & Wetherall, D. J. (2011). <em>Redes de Computadoras.</em> Pearson Educación.</p>
+        <p style="text-indent: 0; margin-bottom: 0.8cm;">Stallings, W. (2017). <em>Comunicaciones y Redes de Computadoras.</em> Pearson Educación.</p>
+        <p style="text-indent: 0; margin-bottom: 0.8cm;">Hernández, R., Fernández, C. & Baptista, P. (2014). <em>Metodología de la Investigación.</em> McGraw-Hill.</p>
+        <div class="numero-pagina">8</div>
+    </div>
+
+</body>
+</html>
